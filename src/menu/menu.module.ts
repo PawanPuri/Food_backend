@@ -1,0 +1,18 @@
+import { Module } from '@nestjs/common';
+import { MongooseModule } from '@nestjs/mongoose';
+import { Menu, MenuSchema } from './schema/menu.schema';
+import { MenuController } from './menu.controller';
+import { MenuService } from './menu.service';
+import { Restaurant, RestaurantSchema } from 'src/restaurants/schema/restaurant.schema';
+
+@Module({
+  imports: [
+    MongooseModule.forFeature([
+      { name: Menu.name, schema: MenuSchema },
+      { name: Restaurant.name, schema: RestaurantSchema }, // for population
+    ]),
+  ],
+  controllers: [MenuController],
+  providers: [MenuService],
+})
+export class MenuModule {}
